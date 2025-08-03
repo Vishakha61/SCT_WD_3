@@ -1,0 +1,451 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Changed min-height to height for strict 100% viewport height */
+    height: 100vh;
+    background: linear-gradient(135deg, #1a202c, #2d3748); /* Dark gradient background */
+    color: #e2e8f0; /* Light text color */
+    /* Removed overflow: hidden; to allow scrolling, but will now try to fit everything */
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.light-mode {
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e0); /* Light gradient background */
+    color: #2d3748; /* Dark text color */
+}
+
+.page-container {
+    background-color: rgba(30, 41, 59, 0.8); /* Slightly transparent dark background */
+    border-radius: 1.5rem; /* More rounded corners */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(99, 179, 237, 0.7); /* Added glowing effect */
+    padding: 3rem 2rem 2rem; /* Increased padding-top for top-right buttons */
+    text-align: center;
+    max-width: 90%;
+    /* Changed fixed width to max-width and added flexible width */
+    width: clamp(300px, 80vw, 500px); /* Responsive width */
+    height: clamp(520px, 90vh, 700px); /* Adjusted height to fit screen better (from 500px to 520px, and 88vh to 90vh) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribute space vertically */
+    gap: 1rem; /* Reduced gap slightly */
+    position: relative;
+    /* Removed overflow: hidden; here as well if it was implicitly causing issues */
+    border: 1px solid rgba(71, 85, 105, 0.5); /* Subtle border */
+    transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease; /* Added box-shadow to transition */
+}
+
+body.light-mode .page-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Light background */
+    border: 1px solid rgba(160, 174, 192, 0.5);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 0 15px rgba(49, 130, 206, 0.7); /* Light mode glowing effect */
+}
+
+.title {
+    font-size: 2.2rem; /* Slightly reduced font size */
+    font-weight: 700;
+    color: #63b3ed; /* Blue accent */
+    margin-bottom: 0.8rem; /* Reduced margin */
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .title {
+    color: #3182ce; /* Darker blue in light mode */
+}
+
+.status-display {
+    font-size: 1.3rem; /* Slightly reduced font size */
+    font-weight: 600;
+    margin-bottom: 1rem; /* Reduced margin */
+    color: #a0aec0; /* Lighter grey */
+}
+
+body.light-mode .status-display {
+    color: #4a5568; /* Darker grey in light mode */
+}
+
+.mode-selection button, .action-button, .top-right-button {
+    /* Default: Grey gradient for inactive buttons */
+    background: linear-gradient(45deg, #a0aec0, #718096);
+    color: white;
+    padding: 0.6rem 1rem; /* Reduced padding */
+    border-radius: 9999px; /* Pill shape */
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+body.light-mode .mode-selection button, body.light-mode .action-button, body.light-mode .top-right-button {
+    background: linear-gradient(45deg, #cbd5e0, #a0aec0);
+    color: #2d3748;
+}
+
+.mode-selection button:hover, .action-button:hover, .top-right-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mode-selection button.active {
+    /* Active: Blue gradient */
+    background: linear-gradient(45deg, #63b3ed, #4299e1);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+body.light-mode .mode-selection button.active {
+    background: linear-gradient(45deg, #3182ce, #2b6cb0);
+}
+
+/* New style for when action buttons are actively clicked */
+.action-button:active {
+    background: linear-gradient(45deg, #63b3ed, #4299e1); /* Blue gradient on active click */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    transform: translateY(0); /* Reset transform to make it look 'pressed' */
+}
+
+body.light-mode .action-button:active {
+    background: linear-gradient(45deg, #3182ce, #2b6cb0);
+}
+
+/* Specific style for the Start Game button */
+#start-game-btn {
+    background: linear-gradient(45deg, #4299e1, #3182ce); /* Blue gradient for start button */
+}
+
+body.light-mode #start-game-btn {
+    background: linear-gradient(45deg, #3182ce, #2b6cb0); /* Darker blue in light mode */
+}
+
+.input-group {
+    margin-bottom: 0.8rem; /* Reduced margin */
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.4rem; /* Reduced margin */
+    font-weight: 600;
+    color: #a0aec0;
+}
+
+body.light-mode .input-group label {
+    color: #4a5568;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.6rem; /* Reduced padding */
+    border-radius: 0.5rem;
+    border: 1px solid #4a5568;
+    background-color: #2d3748;
+    color: #e2e8f0;
+    font-size: 0.9rem; /* Reduced font size */
+    box-sizing: border-box; /* Include padding in width */
+    transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+body.light-mode .input-group input {
+    border: 1px solid #a0aec0;
+    background-color: #f7fafc;
+    color: #2d3748;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 1rem; /* Reduced margin */
+    font-size: 1.1rem; /* Slightly reduced font size */
+    font-weight: 600;
+    background-color: rgba(45, 55, 72, 0.7);
+    padding: 0.7rem 1.2rem; /* Reduced padding */
+    border-radius: 1rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.light-mode .scoreboard {
+    background-color: rgba(237, 242, 247, 0.7);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.scoreboard div span {
+    color: #63b3ed; /* Blue for scores */
+    margin-left: 0.5rem;
+}
+
+body.light-mode .scoreboard div span {
+    color: #3182ce;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.6rem; /* Reduced gap */
+    width: 100%;
+    max-width: 280px; /* Reduced max width for the board */
+    height: 280px; /* Reduced fixed height for the board */
+    margin: 0 auto;
+    background-color: rgba(74, 85, 104, 0.3); /* Slightly lighter background for board */
+    border-radius: 1rem;
+    padding: 0.6rem; /* Reduced padding */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.light-mode .game-board {
+    background-color: rgba(226, 232, 240, 0.3);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(30, 41, 59, 0.9); /* Cell background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem; /* Reduced font size */
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0.75rem;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    user-select: none; /* Prevent text selection */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .cell {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.cell:hover {
+    background-color: rgba(45, 55, 72, 0.9); /* Darker on hover */
+    transform: scale(1.02);
+}
+
+body.light-mode .cell:hover {
+    background-color: rgba(237, 242, 247, 0.9);
+}
+
+.cell.x {
+    color: #f56565; /* Red for X */
+}
+
+.cell.o {
+    color: #48bb78; /* Green for O */
+}
+
+.game-actions { /* New container for game page buttons */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Adjusted gap for game actions */
+    width: 100%;
+    /* Removed margin-top here, now handled by .page-container gap */
+}
+
+.reset-button {
+    background: linear-gradient(45deg, #ecc94b, #d69e2e); /* Yellow gradient button */
+    color: #2d3748; /* Dark text for contrast */
+    padding: 0.6rem 1rem; /* Reduced padding */
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.reset-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #1a202c;
+    padding: 2rem; /* Reduced padding */
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    max-width: 350px; /* Reduced max width */
+    width: 90%;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    border: 1px solid rgba(71, 85, 105, 0.5);
+}
+
+body.light-mode .modal-content {
+    background-color: #f7fafc;
+    border: 1px solid rgba(160, 174, 192, 0.5);
+}
+
+.modal-overlay.visible .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-title {
+    font-size: 2rem; /* Reduced font size */
+    font-weight: 700;
+    color: #63b3ed;
+    margin-bottom: 0.8rem; /* Reduced margin */
+}
+
+body.light-mode .modal-title {
+    color: #3182ce;
+}
+
+.modal-message {
+    font-size: 1.5rem; /* Reduced font size */
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 1.5rem; /* Reduced margin */
+}
+
+body.light-mode .modal-message {
+    color: #2d3748;
+}
+
+.modal-buttons-container {
+    display: flex;
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 0.8rem; /* Reduced gap */
+    margin-top: 1.2rem; /* Reduced margin */
+}
+
+.modal-button {
+    background: linear-gradient(45deg, #48bb78, #38a169); /* Green gradient button */
+    color: white;
+    padding: 0.7rem 1.5rem; /* Reduced padding */
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+body.light-mode .modal-button {
+    background: linear-gradient(45deg, #38a169, #2f855a);
+    color: white;
+}
+
+.modal-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* History Modal Specific Styles */
+#history-modal-content p {
+    font-size: 1.1rem; /* Reduced font size */
+    margin-bottom: 0.4rem; /* Reduced margin */
+    color: #a0aec0;
+}
+
+body.light-mode #history-modal-content p {
+    color: #4a5568;
+}
+
+#history-modal-content p span {
+    font-weight: 700;
+    color: #63b3ed;
+}
+
+body.light-mode #history-modal-content p span {
+    color: #3182ce;
+}
+
+/* Top Right Buttons Container */
+.top-right-buttons {
+    position: absolute;
+    top: 1.5rem; /* Adjusted top position */
+    right: 1.5rem; /* Adjusted right position */
+    display: flex;
+    gap: 0.6rem; /* Reduced gap */
+    z-index: 10;
+}
+
+.top-right-button {
+    padding: 0.5rem 0.8rem; /* Reduced padding */
+    font-size: 0.8rem; /* Reduced font size */
+    border-radius: 0.75rem;
+    background: linear-gradient(45deg, #63b3ed, #4299e1);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .top-right-button {
+    background: linear-gradient(45deg, #3182ce, #2b6cb0);
+}
+
+.top-right-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .page-container {
+        padding: 1.5rem 1rem 1rem; /* Adjusted padding for small screens */
+        width: 98%; /* Max width for very small screens */
+        height: 98vh; /* Max height for very small screens */
+    }
+    .title {
+        font-size: 1.8rem;
+    }
+    .status-display {
+        font-size: 1rem;
+    }
+    .game-board {
+        max-width: 230px; /* Further reduced max width for the board */
+        height: 230px; /* Further reduced fixed height for the board */
+    }
+    .cell {
+        font-size: 2.8rem; /* Further reduced font size */
+    }
+    .modal-title {
+        font-size: 1.6rem;
+    }
+    .modal-message {
+        font-size: 1.2rem;
+    }
+    .top-right-buttons {
+        top: 0.75rem;
+        right: 0.75rem;
+        gap: 0.4rem;
+    }
+    .top-right-button {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.7rem;
+    }
+}
